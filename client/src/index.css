@@ -1,6 +1,15 @@
 @import "tailwindcss";
 
-input:-webkit-autofill {
+.login input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 1000px #3c9683 inset;
   -webkit-text-fill-color: white;
+}
+
+.create-product-form input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px white inset;
+  -webkit-text-fill-color: black;
+}
+
+.create-product-form textarea{
+  resize: none;
 }

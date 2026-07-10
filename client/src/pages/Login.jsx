@@ -1,12 +1,15 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link,  useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 
-function Login() {
+export const Login = () => {
     const [emailError,setEmailError] = useState("");
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
+    const { setUser, setAccessToken } = useAuth();
+    const navigate = useNavigate();
 
     const handleEmailChange = (e) => {
         setEmail(e.target.value);
@@ -18,15 +21,38 @@ function Login() {
         setPassword(e.target.value);
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        if(email && password) {
-            console.log('Email:', email);
-            console.log('Password:', password);
+        try {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/login`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                credentials: "include",
+                body: JSON.stringify({
+                    email,
+                    password,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                console.log("Login successful", data);
+                setUser(data.user);
+                setAccessToken(data.access_token);
+                if(data.user.role === "admin") navigate("/admin/dashboard");
+                else navigate("/user/dashboard");
+            } else {
+                console.log(data.message);
+            }
+        } catch (err) {
+            console.error(err);
         }
     }
     return (
-        <div className="flex justify-center items-center h-screen">
+        <div className="flex justify-center items-center h-screen login">
             <div className="flex flex-col gap-4 w-90 bg-[#3c9683] rounded-xl p-10 shadow-10xl">
                 <h1 className="text-2xl font-bold text-center text-white">Login</h1>
                 <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
@@ -55,4 +81,3 @@ function Login() {
     );
 }
 
-export default Login;

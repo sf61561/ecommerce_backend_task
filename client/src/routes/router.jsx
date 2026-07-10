@@ -1,9 +1,28 @@
-import { createBrowserRouter } from "react-router";
-import Login from "../pages/Login";
+import { createBrowserRouter } from "react-router-dom";
+import { Login } from "../pages/Login";
 import AuthLayout from "../layouts/AuthLayout";
 import Register from "../pages/Register";
+import UserDashboard from "../pages/UserDashboard";
+import ProtectedRoute from "./ProtectedRoute";
+import AdminDashboard from "../pages/AdminDashboard";
+import { Redirect } from "./Redirect";
+import { NotFound } from "../pages/NotFound";
+import AdminLayout from "../layouts/AdminLayout";
+import AdminProducts from "../pages/AdminProducts";
+import AdminProfile from "../pages/AdminProfile";
+import AdminUsers from "../pages/AdminUsers";
+import AdminCreateProduct from "../pages/AdminCreateProduct";
+import AdminEditProduct from "../pages/AdminEditProduct";
+import AdminCategory from "../pages/AdminCategory";
+import AdminCreateCategory from "../pages/AdminCreateCategory";
+
+
 
 const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Redirect />
+  },
   {
     path: "/auth",
     element: <AuthLayout />,
@@ -17,6 +36,64 @@ const router = createBrowserRouter([
             element: <Register />
         }
     ]
+  },
+  {
+    path: "/user",
+    element: <ProtectedRoute role="user" />,
+    children: [
+      {
+        path: "dashboard",
+        element: <UserDashboard />
+      }
+    ]
+  },
+  {
+    path: "/admin",
+    element: <ProtectedRoute role="admin" />,
+    children: [
+      {
+        path: "",
+        element: <AdminLayout />,
+        children: [
+          {
+            path: "dashboard",
+            element: <AdminDashboard />
+          },
+          {
+            path: "products",
+            element: <AdminProducts />
+          },
+          {
+            path: "products/create",
+            element: <AdminCreateProduct />
+          },
+          {
+            path: "products/edit/:id",
+            element: <AdminEditProduct />
+          },
+          {
+            path: "categories",
+            element: <AdminCategory />
+          },
+          {
+            path: "categories/create",
+            element: <AdminCreateCategory />
+          },
+          {
+            path: "profile",
+            element: <AdminProfile />
+          },
+          {
+            path: "users",
+            element: <AdminUsers />
+          }
+        ]
+      }
+    ]
+  },
+  {
+    path : "*",
+    element : <NotFound />
   }
 ])
 
