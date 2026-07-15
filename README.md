@@ -224,6 +224,92 @@ SEED_ADMIN_EMAIL=admin@example.com
 SEED_ADMIN_PASSWORD=admin12345
 ```
 
+## Environment Configuration Guide
+
+This project uses separate environment configuration for local frontend, deployed frontend, and backend callback/webhook support.
+
+### Client Environment
+
+For local development:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+VITE_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
+```
+
+For production deployment, this project uses `client/.env.production`.
+
+Example:
+
+```env
+VITE_API_URL=https://trance-heroism-garter.ngrok-free.dev/api
+VITE_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
+```
+
+### Server Environment
+
+The backend uses:
+
+- database settings
+- JWT secrets
+- Stripe credentials
+- bKash credentials
+- frontend allowlist for CORS
+- public backend URL for payment callback flow
+
+Important backend environment values:
+
+```env
+BACKEND_URL=https://trance-heroism-garter.ngrok-free.dev
+FRONTEND_URL=http://localhost:5173,https://ecommerce-backend-task-nine.vercel.app
+```
+
+Meaning:
+
+- `BACKEND_URL` is used by bKash callback generation
+- `FRONTEND_URL` is used by backend CORS validation
+
+## Local ngrok Setup
+
+This project used a local ngrok tunnel so the backend running on port `5000` could be reached publicly for:
+
+- bKash callback testing
+- Stripe webhook/public integration testing
+- frontend deployment access from Vercel
+
+### Command Used
+
+```bash
+ngrok http 5000
+```
+
+### Public URL Used
+
+```text
+https://trance-heroism-garter.ngrok-free.dev
+```
+
+### Where That URL Is Used
+
+In `server/.env`:
+
+```env
+BACKEND_URL=https://trance-heroism-garter.ngrok-free.dev
+```
+
+In `client/.env.production`:
+
+```env
+VITE_API_URL=https://trance-heroism-garter.ngrok-free.dev/api
+```
+
+### Local ngrok Notes
+
+- if ngrok gives you a new URL, update both `server/.env` and `client/.env.production`
+- restart the backend after changing backend environment variables
+- rebuild/redeploy the frontend after changing client environment variables
+- if browser requests fail through ngrok, the ngrok browser warning/interstitial may need to be bypassed
+
 ## Getting Started
 
 ### 1. Install dependencies
