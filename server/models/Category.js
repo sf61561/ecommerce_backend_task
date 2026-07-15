@@ -3,9 +3,9 @@ import pool from "../config/db.js";
 class Category{
     static async createCategory(req, res){
         try{
-            const { name , slug, description, parentCategoryid } = req.body;
+            const { name , slug, description, parentCategoryId } = req.body;
             const query = "INSERT INTO categories (name, slug, description, parent_id) VALUES ($1, $2, $3, $4) RETURNING *";
-            const result = await pool.query(query, [name, slug, description, parentCategoryid]);
+            const result = await pool.query(query, [name, slug, description, parentCategoryId]);
             res.status(201).json({ message: "Category created successfully", category: result.rows[0] });
         }
         catch (error) {

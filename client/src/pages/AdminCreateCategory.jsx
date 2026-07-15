@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import dfs from "../../../dfs.js";
+import dfs from "../../helpers/dfs.js";
 import { FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
@@ -10,8 +10,9 @@ const AdminCreateCategory = () => {
         name: "",
         slug: "",
         description: "",
-        parentCategoryid: null
+        parentCategoryId: null
     });
+    console.log("Form Data:", formData);
     const [result, setResult] = useState([]);
     const [categories, setCategories] = useState([]);
     const fetchCategories = async () => {
@@ -71,12 +72,12 @@ const AdminCreateCategory = () => {
                 </div>
                 <label htmlFor="parentCategory" className="block text-sm font-medium text-gray-700 mt-4">Parent Category</label>
                 <select
-                    name="parent_id"
-                    value={formData.parent_id}
+                    name="parent_category_id"
+                    value={formData.parentCategoryId}
                     onChange={(e) =>
                         setFormData({
                         ...formData,
-                        parent_id: e.target.value === "" ? null : Number(e.target.value),
+                        parentCategoryId: e.target.value === "" ? null : Number(e.target.value),
                         })
                     }
                     >

@@ -37,7 +37,7 @@ function AdminSidebar() {
         }
     }
     return (
-        <div className="w-1/6 flex flex-col justify-between h-screen bg-gray-800 text-white">
+        <div className="w-1/6 flex flex-col justify-between h-screen bg-gray-800 text-white sticky top-0">
             <h1 className="w-full h-20 flex flex-col justify-center items-center text-2xl font-bold"><span>E-Commerce</span><span>Admin</span></h1>
             <nav>
                 <ul>

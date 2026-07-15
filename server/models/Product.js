@@ -11,15 +11,21 @@ export default class Product{
         const result = await pool.query(query);
         return result.rows;
     }
+    static async getProductById(id){
+        const query = "SELECT * FROM products WHERE id = $1";
+        const result = await pool.query(query, [id]);
+        return result.rows[0];
+    }
     static async getProductLength(){
         const query = "SELECT COUNT(*) FROM products";
         const result = await pool.query(query);
         return parseInt(result.rows[0].count, 10);
     }
-    static async updateProduct(data){
-        const query = "UPDATE products SET name = $1, description = $2, sku = $3, price = $4, stock = $5, category_id = $6 WHERE id = $7 RETURNING *";
-        const result = await pool.query(query, [data.name, data.description, data.sku, data.price, data.stock, data.category_id, data.id]);
-        return result.rows[0];
+    static async updateProductStock(data){
+        for (const item of data) {
+            const query = "UPDATE products SET stock = stock - $1 WHERE id = $2";
+            await pool.query(query, [item.quantity, item.product_id]);
+        }
     }
     static async deleteProduct(id){
         const query = "DELETE FROM products WHERE id = $1";

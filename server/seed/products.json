@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Wireless Bluetooth Headphones",
+    "description": "Noise-cancelling over-ear headphones with 40-hour battery life.",
+    "sku": "SM-HP-1001",
+    "price": 90,
+    "stock": 150
+  },
+  {
+    "name": "Mechanical Keyboard",
+    "description": "Compact mechanical keyboard with hot-swappable switches and white backlight.",
+    "sku": "SM-KB-1002",
+    "price": 65,
+    "stock": 80
+  },
+  {
+    "name": "Gaming Mouse",
+    "description": "Lightweight gaming mouse with adjustable DPI and programmable buttons.",
+    "sku": "SM-MS-1003",
+    "price": 35,
+    "stock": 120
+  },
+  {
+    "name": "Smart Fitness Band",
+    "description": "Water-resistant fitness band with heart-rate tracking and sleep monitoring.",
+    "sku": "SM-FB-1004",
+    "price": 55,
+    "stock": 95
+  },
+  {
+    "name": "Portable SSD 1TB",
+    "description": "High-speed external SSD with USB-C support and durable metal casing.",
+    "sku": "SM-SSD-1005",
+    "price": 110,
+    "stock": 60
+  }
+]

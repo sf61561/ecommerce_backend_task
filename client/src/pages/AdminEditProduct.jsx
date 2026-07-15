@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-import dfs from "../../../dfs.js";
+import dfs from "../../helpers/dfs.js";
 
 
 const AdminEditProduct = () => {

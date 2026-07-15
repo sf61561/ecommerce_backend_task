@@ -15,6 +15,10 @@ import AdminCreateProduct from "../pages/AdminCreateProduct";
 import AdminEditProduct from "../pages/AdminEditProduct";
 import AdminCategory from "../pages/AdminCategory";
 import AdminCreateCategory from "../pages/AdminCreateCategory";
+import UsersLayout from "../layouts/UsersLayout";
+import UserProduct from "../pages/UserProduct";
+import UserCart from "../pages/UserCart";
+import UserPayment from "../pages/UserPayment";
 
 
 
@@ -42,8 +46,26 @@ const router = createBrowserRouter([
     element: <ProtectedRoute role="user" />,
     children: [
       {
-        path: "dashboard",
-        element: <UserDashboard />
+        path: "",
+        element: <UsersLayout />,
+        children: [
+          {
+            path: "dashboard",
+            element: <UserDashboard />
+          },
+          {
+            path: "products",
+            element: <UserProduct />
+          },
+          {
+            path: "cart",
+            element: <UserCart />
+          },
+          {
+            path: "payment/:id",
+            element: <UserPayment />
+          }
+        ]
       }
     ]
   },

@@ -24,6 +24,19 @@ export default class ProductController {
             res.status(500).json({ message: "Failed to retrieve products" });
         }
     }
+    static async getProductById(req, res) {
+        const { id } = req.params;
+        try {
+            const product = await Product.getProductById(id);
+            if (!product) {
+                res.status(404).json({ message: "Product not found" });
+            } else {
+                res.status(200).json(product);
+            }
+        } catch (error) {
+            res.status(500).json({ message: "Failed to retrieve product" });
+        }
+    }
     static async getProductLength(req, res) {
         try {
             const length = await Product.getProductLength();
@@ -40,6 +53,17 @@ export default class ProductController {
             res.status(200).json({ message: "Product updated successfully", product: updatedProduct });
         } catch (error) {
             res.status(500).json({ message: "Failed to update product" });
+        }
+    }
+    static async updateProductStock(req, res) {
+        const { id } = req.params;
+        const { stock } = req.body;
+        try {
+            const updatedProduct = await Product.updateProductStock(id, stock);
+            res.status(200).json({ message: "Product stock updated successfully", product: updatedProduct });
+        }
+        catch (error) {
+            res.status(500).json({ message: "Failed to update product stock" });
         }
     }
     static async deleteProduct(req, res) {
